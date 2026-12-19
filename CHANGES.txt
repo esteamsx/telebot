@@ -1,0 +1,39 @@
+Replace esteams.js in your bot project with this file. Only esteams.js changed.
+
+64 NEW COMMANDS - one for every new PakiDev endpoint on the website (/api/v1/dev/additional/*)
+
+DOWNLOADERS (7): /snapchat /threads /rednote /bilibili /mediafire /applemusic /audiomack
+SHORT DRAMAS (9): /anydrama /dramabox /dramafren /flextv /flickreels /goodshort /moboreels /reelshort /shortmax
+PROFILES (7): /xstalk /twitchstalk /tgstalk /tgchannel /snapstalk /pinstalk /wachannel
+WHATSAPP: /bancheck (ban checker)  /wachannel
+SECURITY / DOMAIN: /whois /ssl /dns /subdomains /emailcheck /usercheck
+BOOKS / MEDIA / TV: /iabook /books /manga /syncedlyrics /senthamil /tvshow /transcript
+SPORTS: /cricket /sports /fixtures
+TOOLS: /age /palette /news /prayertimes /recipe /pypi /ghtrending /gameid /emoji /fancytext /roman /timezone /pdfinfo /fakedata /tempdomains
+MEDIA TOOLS: /screenrecord /imagetool /maker /meme /randommedia /tts2
+API INFO: /apistats /apistatus /voices
+
+MENU: /commands shows ALL commands (about 170) with BACK / NEXT buttons, 10 per page.
+Telegram's own menu is capped at 100, so /commands is the full list.
+
+RENDER BUILD FIX (package.json)
+  Added "overrides"/"resolutions" pinning sax to ^1.4.1. jimp -> xml2js accepted any sax, so Yarn installed sax 2.0.0
+  (needs Node 22) while engines pins Node 20 -> "The engine node is incompatible". Upload package.json together with esteams.js.
+
+RENDER RUNTIME FIXES (esteams.js)
+  - EmmyHenz default site changed from host.emmyhenztech.xyz (HTTP 525) to https://emmyhenz-bot.name.ng.
+    If Render has an environment variable EMMYHENZ_BASE_URL set, it overrides this - update or delete it.
+  - Telegram connection timeouts (AggregateError ETIMEDOUT): IPv4 first, 5s connect attempts, IPv4 agent for the bot.
+
+RESTART / BTC SPAM FIXES (esteams.js)
+  - BTC "Initializing" DM now sent at most once per 24h (stored in Firestore botData/btcAlert); silent if Firestore unreadable.
+  - Keep-alive pings SELF_URL, falling back to Render RENDER_EXTERNAL_URL (localhost pings did not stop free-tier spin-down).
+  - 409 (another instance polling) no longer exits the process; it logs a warning once a minute.
+  - SIGTERM is logged so you can see Render stopping the instance.
+
+HEROKU + MEMORY (esteams.js, package.json, Procfile, app.json, HEROKU.md)
+  - Procfile runs the bot as a worker dyno; app.json lists the config vars (names only, no secrets).
+  - heroku-postbuild stops Heroku running the "build" script (a second npm install).
+  - canvas is now optional: if its system libraries are missing the bot still starts (BTC image / color preview fall back).
+  - Web-to-PDF command: container-safe Chrome flags, optional PUPPETEER_EXECUTABLE_PATH, and the browser is always closed (it leaked on failures).
+  - Memory is logged every 10 minutes.

@@ -1,0 +1,85 @@
+{
+  "name": "es-teams-telegram-bot",
+  "description": "ES TEAMS Telegram bot (polling worker)",
+  "stack": "heroku-24",
+  "buildpacks": [
+    {
+      "url": "heroku/nodejs"
+    }
+  ],
+  "formation": {
+    "worker": {
+      "quantity": 1,
+      "size": "eco"
+    }
+  },
+  "env": {
+    "BOT_TOKEN": {
+      "description": "Telegram bot token from @BotFather",
+      "required": true
+    },
+    "ES_TEAMS_API_KEY": {
+      "description": "Developer API key from your ES TEAMS TV website (used by the new /snapchat, /bancheck ... commands)",
+      "required": true
+    },
+    "EMMYHENZ_TOKEN": {
+      "description": "EmmyHenz API key (add EMMYHENZ_TOKEN1, EMMYHENZ_TOKEN2 ... in Settings for more accounts)",
+      "required": false
+    },
+    "EMMYHENZ_BASE_URL": {
+      "description": "EmmyHenz site",
+      "required": false,
+      "value": "https://emmyhenz-bot.name.ng"
+    },
+    "FIREBASE_API_KEY": {
+      "description": "Firebase web API key",
+      "required": true
+    },
+    "FIREBASE_AUTH_DOMAIN": {
+      "description": "Firebase auth domain",
+      "required": true
+    },
+    "FIREBASE_PROJECT_ID": {
+      "description": "Firebase project id",
+      "required": true
+    },
+    "FIREBASE_STORAGE_BUCKET": {
+      "description": "Firebase storage bucket",
+      "required": true
+    },
+    "FIREBASE_MESSAGING_SENDER_ID": {
+      "description": "Firebase messaging sender id",
+      "required": true
+    },
+    "FIREBASE_APP_ID": {
+      "description": "Firebase app id",
+      "required": true
+    },
+    "PAYSTACK_SECRET_KEY": {
+      "description": "Paystack secret key",
+      "required": false
+    },
+    "FLUTTERWAVE_SECRET_KEY": {
+      "description": "Flutterwave secret key",
+      "required": false
+    },
+    "API_FOOTBALL_KEY": {
+      "description": "API-Football key",
+      "required": false
+    },
+    "COINSTATS_API_KEY": {
+      "description": "CoinStats key",
+      "required": false
+    },
+    "PUPPETEER_SKIP_DOWNLOAD": {
+      "description": "Skips the ~170 MB Chromium download (the web-to-PDF command needs a Chrome buildpack, see HEROKU.md)",
+      "required": false,
+      "value": "true"
+    },
+    "NODE_ENV": {
+      "description": "Node environment",
+      "required": false,
+      "value": "production"
+    }
+  }
+}
